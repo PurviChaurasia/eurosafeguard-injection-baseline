@@ -1,0 +1,22 @@
+# Data
+data/
+
+# Secrets
+.env
+
+# Python / uv
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Model weights
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+
+# macOS
+.DS_Store
