@@ -23,15 +23,13 @@ Most work right now is reading, summarising and writing notes.
 data/            downloaded datasets (gitignored, never committed)
 notes/datasets/  one note per dataset, from notes/TEMPLATE.md
 notes/papers/    one note per paper, from notes/TEMPLATE.md
-experiments/     experiment code, written by the owner
-src/             shared code and small utility scripts
+experiments/     one folder per experiment: code, README, results (scores only, no dataset text)
 ```
 
 ## Commands
 
 ```
 uv sync                              # install dependencies
-uv run python src/check_setup.py     # smoke test: load NotInject, print 3 rows
 uv run pytest                        # run tests
 ```
 
@@ -52,4 +50,5 @@ Use `uv add <pkg>` to add a dependency. Do not use pip directly.
    so one source never appears on both sides. Record each dataset's licence
    in its note.
 6. **Never commit data, API keys or model weights.** Keys go in `.env`
-   (see `.env.example`). Downloads go in `data/`.
+   (see `.env.example`). Downloads go in `data/`. Scores and ids derived from
+   the data (an experiment's `results/`) are fine; text from a dataset is not.

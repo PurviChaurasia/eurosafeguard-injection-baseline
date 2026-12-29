@@ -37,7 +37,11 @@ def load_token_counter(tokenizer_json: Path) -> TokenCounter:
 
 
 def _last_fitting(lo: int, hi: int, fits: Callable[[int], bool]) -> int:
-    """Largest x in [lo, hi] with fits(x) true, assuming fits(lo) is true and fits flips once."""
+    """Largest x in [lo, hi] with fits(x) true, assuming fits(lo) is true and fits flips once.
+
+    In practice token counts do not grow perfectly evenly with the text, so fits can flip more
+    than once and the answer depends on lo and hi. Every window still fits, but changing these
+    bounds changes the windows (and so no longer matches the scores in results/)."""
     while lo < hi:
         mid = (lo + hi + 1) // 2
         lo, hi = (mid, hi) if fits(mid) else (lo, mid - 1)

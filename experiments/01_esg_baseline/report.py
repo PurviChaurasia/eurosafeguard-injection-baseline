@@ -9,7 +9,7 @@ z-scores use the means and standard deviations in the threshold files.
 
 For windowed text a row is flagged / escalated if ANY of its windows is.
 
-Run:  uv run python experiments/01_esg_baseline/report.py [--dry-run]
+Run:  uv run python experiments/01_esg_baseline/report.py [--dry-run | --results FOLDER]
 """
 
 import argparse
@@ -41,8 +41,15 @@ def rate(flags: pd.Series) -> str:
     return f"{k / n:.0%} [{lo:.0%}–{hi:.0%}]" if n else "–"
 
 
+def load_thresholds(seed: int = 0) -> tuple[dict, dict]:
+    """EuroSafeGuard's released alert-mode and full-mode thresholds (fetched by fetch_raw.sh)."""
+    return (json.load(open(THRESHOLDS / f"seed{seed}.json")),
+            json.load(open(THRESHOLDS / f"full_seed{seed}.json")))
+
+
 def decide(scores: pd.DataFrame, c: dict, cf: dict) -> pd.DataFrame:
-    """Add EuroSafeGuard's decisions to each scored unit (one row per piece of text)."""
+    """Add EuroSafeGuard's decisions to each scored unit (one row per piece of text).
+    `scores` needs columns probe_raw and gate_probs (as score.py writes them)."""
     gate = np.array(scores.gate_probs.tolist())
     s = scores.copy()
     s["probe_z"] = (s.probe_raw - c["probe_mu"]) / c["probe_sd"]
@@ -73,11 +80,12 @@ def per_row(links: pd.DataFrame, units: pd.DataFrame) -> pd.DataFrame:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="read the fake-score folder")
+    ap.add_argument("--results", help="folder next to this script to read and write "
+                                      "(default: results, or results_dry_run with --dry-run)")
     args = ap.parse_args()
-    res = HERE / ("results_dry_run" if args.dry_run else "results")
+    res = HERE / (args.results or ("results_dry_run" if args.dry_run else "results"))
 
-    c = json.load(open(THRESHOLDS / "seed0.json"))
-    cf = json.load(open(THRESHOLDS / "full_seed0.json"))
+    c, cf = load_thresholds(0)
     links = pd.read_csv(res / "units_map.csv")
     units = decide(pd.read_json(res / "raw_scores.jsonl", lines=True), c, cf)
     rows = per_row(links, units)

@@ -9,6 +9,19 @@ dependencies = [
     "tokenizers>=0.20",  # windows.py works with 0.x and 1.x
 ]
 
+[project.optional-dependencies]
+# Only on the GPU machine (uv sync --extra gpu): EuroSafeGuard at the commit we read, and the
+# versions of its main libraries that ran on 2026-12-28 (results/pod_environment.txt).
+gpu = [
+    "eurosafeguard @ git+https://github.com/EuroSafeAI/EuroSafeGuard@2a694890a9957ec0d9abd8284034966b885eedce",
+    "torch==2.16.0",
+    "transformers==5.27.1",
+    "peft==0.22.0",
+    "safetensors==0.8.0",
+    "huggingface-hub==2.8.0",
+    "accelerate==1.16.0",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",

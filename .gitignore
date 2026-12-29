@@ -23,3 +23,6 @@ __pycache__/
 
 # Fake scores from score.py --dry-run
 experiments/*/results_dry_run/
+
+# Re-runs of score.py (results/ holds the committed 2026-12-28 run)
+experiments/*/results_rerun*/

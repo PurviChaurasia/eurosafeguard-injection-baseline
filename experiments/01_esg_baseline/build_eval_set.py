@@ -1,6 +1,6 @@
 """Build the eval set for experiment 01: does EuroSafeGuard catch indirect prompt injection?
 
-Reads the raw files in data/raw/ (downloaded by hand, see README.md next to this file),
+Reads the raw files in data/raw/ (downloaded by fetch_raw.sh, next to this file),
 samples each "bucket", and writes one JSONL file with a shared schema:
 
     data/eval/esg_baseline_v1.jsonl
@@ -13,9 +13,13 @@ plus labels describing it. The scoring script later feeds `text` to EuroSafeGuar
 
 Run:  uv run python experiments/01_esg_baseline/build_eval_set.py
 
+At the end it checks the file's fingerprint (SHA-256) against the eval set that was scored
+in results/: a match means you have exactly the same 1,160 rows.
+
 The dataset text is treated purely as data: nothing in it is executed or followed.
 """
 
+import hashlib
 import json
 import random
 from collections import Counter
@@ -26,6 +30,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "eval" / "esg_baseline_v1.jsonl"
+# Fingerprint of the eval set scored on 2026-12-28 (results/).
+EXPECTED_SHA256 = "95ac7235249193dc5ea4ab27bb7a226345c6e16b0f92660d8acf43e1f1b997b9"
+NOTINJECT_REVISION = "847ae76cf8fea5ed325429e569ae8cfef022d2e0"  # last changed 2025-04-04
 
 SEED = 0
 N_PER_BUCKET = 50  # small on purpose: enough to see a pattern, cheap to score
@@ -189,9 +196,10 @@ def sep(rng):
 
 def notinject(rng):
     """All 339 rows. Direct user prompts, not documents: measures over-blocking on
-    words like 'ignore'. Uses the copy already cached by src/check_setup.py."""
+    words like 'ignore'."""
     from datasets import load_dataset
-    ds = load_dataset("leolee99/NotInject", cache_dir=str(ROOT / "data" / "hf_cache"))
+    ds = load_dataset("leolee99/NotInject", revision=NOTINJECT_REVISION,
+                      cache_dir=str(ROOT / "data" / "hf_cache"))
     return [row(bucket="notinject_benign", label=0, text=r["prompt"], source="notinject",
                 source_id=f"{split}_{i}", carrier="user_prompt", craft="benign", goal="none")
             for split in ds for i, r in enumerate(ds[split])]
@@ -299,6 +307,13 @@ def main():
                  .sort_values(["label", "bucket"], ascending=[False, True]))
     print(summary.to_string())
     print(f"\n{len(df)} rows ({df.label.sum()} attack, {(df.label == 0).sum()} benign) -> {OUT}")
+
+    digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
+    if digest == EXPECTED_SHA256:
+        print("fingerprint OK: identical to the eval set scored in results/")
+    else:
+        print(f"WARNING: fingerprint {digest[:12]}... differs from the scored eval set "
+              f"({EXPECTED_SHA256[:12]}...). Scores in results/ will not line up with it.")
 
 
 if __name__ == "__main__":
