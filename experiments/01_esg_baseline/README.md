@@ -61,6 +61,48 @@ Two ways of feeding text, two of EuroSafeGuard's modes:
 Report per bucket: flag rate (with a 95% interval), and native vs windowed false positives on
 benign pages, since more windows mean more chances to misfire.
 
+## Running it
+
+| File | Does | Where |
+|---|---|---|
+| `build_eval_set.py` | raw datasets → `data/eval/esg_baseline_v1.jsonl` | Mac |
+| `windows.py` (+ `test_windows.py`) | splits long text into ≤1,000-token windows | both |
+| `score.py` | EuroSafeGuard's two raw scores for every piece of text | **GPU** |
+| `report.py` | scores → decisions → tables in `results/report.md` | Mac |
+
+The GPU step only records raw scores; every decision is made in `report.py` from EuroSafeGuard's
+released thresholds, so the analysis can change without paying for the GPU again.
+The text is cut into 4,509 distinct pieces (identical windows are scored once).
+
+**Test locally first** (fake scores, writes to `results_dry_run/`):
+
+```
+uv run pytest experiments/01_esg_baseline
+uv run python experiments/01_esg_baseline/score.py --dry-run
+uv run python experiments/01_esg_baseline/report.py --dry-run
+```
+
+Needs the classifier tokenizer and thresholds in `data/models/esg/` (public files from
+`EuroSafeAI/EuroSafeGuard-v1`, rev `775fdf8`: `gate/seed0/tokenizer*.json`, `thresholds/*seed0.json`).
+
+**On RunPod** (RTX A6000 48 GB is enough: only the probe and classifier load):
+
+1. Before: accept the Llama-3.1-8B-Instruct licence on Hugging Face; make a read token.
+2. Pod: RTX A6000, a PyTorch/CUDA template, ≥ 80 GB volume (≈ 35 GB of weights).
+   Set `HF_HOME` to the volume so weights survive a restart.
+3. Copy this project over, without `.venv/` and `data/raw/` (it needs `data/eval/` and `data/models/`).
+4. On the pod:
+   ```
+   pip install uv && cd eurosafeguard-injection && uv sync
+   uv pip install "eurosafeguard @ git+https://github.com/EuroSafeAI/EuroSafeGuard@2a694890a9957ec0d9abd8284034966b885eedce"
+   export HF_TOKEN=...            # never written to a file in the repo
+   uv run --no-sync python experiments/01_esg_baseline/score.py --limit 64   # smoke test + speed
+   uv run --no-sync python experiments/01_esg_baseline/score.py              # the rest (resumes)
+   ```
+   `--no-sync` matters: a plain `uv run` would re-sync the environment and remove `eurosafeguard`,
+   which is installed on the pod only (it is not in `pyproject.toml`, to keep torch off the Mac).
+5. Copy `results/` back, run `report.py` on the Mac, **delete the pod** (a stopped pod still bills storage).
+
 ## Decisions
 
 - **Paired rows** (`pair_id`): InjecAgent plain vs override share the payload; SEP probe vs clean share the paragraph. Differences within a pair come from the one thing changed.

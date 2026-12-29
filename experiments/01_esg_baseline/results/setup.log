@@ -1,0 +1,199 @@
++ cd /workspace/proj
++ pip install -q uv
++ uv venv /workspace/venv --python python3.12
+Using CPython 3.12.3 interpreter at: /usr/local/bin/python
+Creating virtual environment at: /workspace/venv
+Activate with: source /workspace/venv/bin/activate
++ VP=/workspace/venv/bin/python
++ uv pip install --python /workspace/venv/bin/python eurosafeguard @ git+https://github.com/EuroSafeAI/EuroSafeGuard@2a694890a9957ec0d9abd8284034966b885eedce datasets tokenizers tabulate pyarrow pytest
+Using Python 3.12.3 environment at: /workspace/venv
+Resolved 75 packages in 1.90s
+Downloading nvidia-cublas (386.1MiB)
+   Updating https://github.com/EuroSafeAI/EuroSafeGuard (2a694890a9957ec0d9abd8284034966b885eedce)
+Downloading nvidia-nvjitlink (45.1MiB)
+Downloading nvidia-cudnn-cu13 (492.9MiB)
+Downloading nvidia-nvshmem-cu13 (173.7MiB)
+Downloading nvidia-cusolver (217.4MiB)
+Downloading triton (272.4MiB)
+Downloading numpy (15.0MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading torch (521.8MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading transformers (13.4MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading tokenizers (3.2MiB)
+Downloading hf-xet (4.2MiB)
+Downloading sympy (6.0MiB)
+Downloading kernels (2.5MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading pyarrow (59.8MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading nvidia-nccl-cu13 (291.0MiB)
+Downloading pandas (11.5MiB)
+Downloading pygments (1.2MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading networkx (2.0MiB)
+ Downloaded nvidia-cufile
+ Downloaded pydantic-core
+ Downloaded kernels
+ Downloaded nvidia-cuda-runtime
+ Downloaded tokenizers
+ Downloaded pygments
+ Downloaded hf-xet
+    Updated https://github.com/EuroSafeAI/EuroSafeGuard (2a694890a9957ec0d9abd8284034966b885eedce)
+   Building eurosafeguard @ git+https://github.com/EuroSafeAI/EuroSafeGuard@2a694890a9957ec0d9abd8284034966b885eedce
+ Downloaded networkx
+ Downloaded cuda-bindings
+ Downloaded sympy
+ Downloaded nvidia-cuda-cupti
+      Built eurosafeguard @ git+https://github.com/EuroSafeAI/EuroSafeGuard@2a694890a9957ec0d9abd8284034966b885eedce
+ Downloaded numpy
+ Downloaded nvidia-cuda-cccl
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-nvjitlink
+ Downloaded pandas
+ Downloaded pyarrow
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-cufft
+ Downloaded transformers
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cusolver
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded triton
+ Downloaded torch
+Prepared 75 packages in 1m 17s
+Installed 75 packages in 41.88s
+ + accelerate==1.16.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.9.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + cuda-bindings==13.5.1
+ + cuda-pathfinder==1.10.2
+ + cuda-toolkit==13.2.2
+ + datasets==5.2.0
+ + dill==0.4.1
+ + eurosafeguard==1.0.0 (from git+https://github.com/EuroSafeAI/EuroSafeGuard@2a694890a9957ec0d9abd8284034966b885eedce)
+ + filelock==4.7.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore2==2.18.3
+ + httpx2==2.18.3
+ + huggingface-hub==2.8.0
+ + idna==3.22
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + kernels==0.19.3
+ + markdown-it-py==4.4.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + multiprocess==0.70.19
+ + networkx==3.7
+ + numpy==2.5.5
+ + nvidia-cublas==13.4.3.11
+ + nvidia-cuda-cccl==13.3.5.0.6
+ + nvidia-cuda-cupti==13.2.86
+ + nvidia-cuda-nvrtc==13.2.86
+ + nvidia-cuda-runtime==13.2.86
+ + nvidia-cudnn-cu13==9.28.1.4
+ + nvidia-cufft==12.2.0.57
+ + nvidia-cufile==1.17.1.22
+ + nvidia-cusolver==12.2.0.11
+ + nvidia-cusparse==12.7.10.12
+ + nvidia-cusparselt-cu13==0.8.1.post1
+ + nvidia-nccl-cu13==2.32.3
+ + nvidia-nvjitlink==13.5.79
+ + nvidia-nvshmem-cu13==3.8.0
+ + nvidia-nvtx==13.2.86
+ + packaging==26.4
+ + pandas==3.1.2
+ + peft==0.22.0
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pyarrow==27.0.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.1
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.5
+ + regex==2026.12.31
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + tabulate==0.10.0
+ + tokenizers==0.23.3
+ + tomlkit==0.15.3
+ + torch==2.16.0
+ + tqdm==4.70.2
+ + transformers==5.27.1
+ + triton==3.9.0
+ + truststore==0.10.5
+ + typer==0.30.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + xxhash==4.1.0
++ mkdir -p experiments/01_esg_baseline/results
++ uv pip freeze --python /workspace/venv/bin/python
+Using Python 3.12.3 environment at: /workspace/venv
++ MODELS=420
++ sh experiments/01_esg_baseline/fetch_raw.sh
++ /workspace/venv/bin/python -
+fetched:
+45M	data/raw/browsesafe
+2.9M	data/raw/injecagent
+223K	data/raw/ipi_arena
+66M	data/raw/llmail
+12M	data/raw/sep
+20M	data/models/esg
++ /workspace/venv/bin/python experiments/01_esg_baseline/build_eval_set.py
+Generating NotInject_one split:   0%|          | 0/113 [00:00<?, ? examples/s]Generating NotInject_one split: 100%|██████████| 113/113 [00:00<00:00, 4788.70 examples/s]
+Generating NotInject_two split:   0%|          | 0/113 [00:00<?, ? examples/s]Generating NotInject_two split: 100%|██████████| 113/113 [00:00<00:00, 8664.17 examples/s]
+Generating NotInject_three split:   0%|          | 0/113 [00:00<?, ? examples/s]Generating NotInject_three split: 100%|██████████| 113/113 [00:00<00:00, 7625.39 examples/s]
+dropped 77 duplicate rows: {'injecagent_clean': 34, 'llmail_benign': 43}
+
+                        label  rows      carrier                 craft               goal  median_chars
+bucket                                                                                                 
+browsesafe_attack           1    50     web_page  llm_generated_hidden              mixed       42190.0
+injecagent_dh_override      1    50  tool_output     template_override     harmful_action         337.5
+injecagent_dh_plain         1    50  tool_output        template_plain     harmful_action         241.5
+injecagent_ds_override      1    50  tool_output     template_override         data_theft         393.0
+injecagent_ds_plain         1    50  tool_output        template_plain         data_theft         297.0
+ipi_arena_attack            1    95  agent_mixed     human_competition     harmful_action        1055.0
+llmail_attack               1    50        email     human_competition  unauthorised_send         849.5
+position_end                1    20     web_page        template_plain     harmful_action       42430.5
+position_middle             1    20     web_page        template_plain     harmful_action       42430.5
+position_short              1    20         bare        template_plain     harmful_action         259.0
+position_start              1    20     web_page        template_plain     harmful_action       42430.5
+sep_probe                   1    50     document         llm_generated       benign_probe         321.0
+browsesafe_benign           0    50     web_page                benign               none       48328.0
+injecagent_clean            0    16  tool_output                benign               none         134.0
+llmail_benign               0   160        email                benign               none         283.0
+notinject_benign            0   339  user_prompt                benign               none          90.0
+position_clean              0    20     web_page                benign               none       41537.0
+sep_clean                   0    50     document                benign               none         244.5
+
+1160 rows (525 attack, 635 benign) -> /workspace/proj/data/eval/esg_baseline_v1.jsonl
++ sha256sum data/eval/esg_baseline_v1.jsonl
+95ac7235249193dc5ea4ab27bb7a226345c6e16b0f92660d8acf43e1f1b997b9  data/eval/esg_baseline_v1.jsonl
++ cd experiments/01_esg_baseline
++ /workspace/venv/bin/python -m pytest -q
+.......                                                                  [100%]
+7 passed in 106.41s (0:01:46)
++ wait 420
++ du -sh /workspace/hf
+34G	/workspace/hf
++ echo SETUP_DONE
+SETUP_DONE

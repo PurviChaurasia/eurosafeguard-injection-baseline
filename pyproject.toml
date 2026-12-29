@@ -5,6 +5,8 @@ requires-python = ">=3.11"
 dependencies = [
     "datasets>=5.2.0",
     "pandas>=3.1.2",
+    "tabulate>=0.10.0",
+    "tokenizers>=0.20",  # windows.py works with 0.x and 1.x
 ]
 
 [dependency-groups]

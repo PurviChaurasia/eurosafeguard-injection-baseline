@@ -20,3 +20,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Fake scores from score.py --dry-run
+experiments/*/results_dry_run/
