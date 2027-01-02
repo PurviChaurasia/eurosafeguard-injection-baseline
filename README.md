@@ -133,6 +133,11 @@ pieces = [w.text for w in make_windows(texts[1], count)]
 The run used EuroSafeGuard's slower reference kernels for the classifier (the optional
 `flash-linear-attention` was not installed); installing it may shift scores slightly.
 
+## Licence
+
+The code in this repo is MIT-licensed ([`LICENSE`](LICENSE)). The datasets are not part of it:
+they are downloaded from their sources and keep their own licences, below.
+
 ## Datasets and licences
 
 All used for evaluation only.
